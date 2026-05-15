@@ -1,0 +1,35 @@
+You are an expert Odoo 19 (Enterprise) developer. Create a new custom app named "Fraud Prevention" (technical name: `website_fraud_prevention`). 
+
+This app prevents fake Cash on Delivery (COD) orders on the eCommerce storefront by limiting order frequency per device and IP, and enforcing a per-item quantity cap.
+
+### 1. Backend Configuration & UI
+* App Menu: Create a top-level App icon named "Fraud Prevention".
+* Settings: Under a new settings menu, add:
+    - `fraud_max_qty_per_line` (Integer, Default: 3)
+    - `fraud_max_orders_per_device` (Integer, Default: 2)
+    - `fraud_lock_duration_hours` (Float, Default: 6.0)
+* Whitelist: Create a model `fraud.whitelist.ip` where the admin can manually add IP addresses that are exempt from all fraud checks. Provide a simple List/Form view in the app.
+* Logs: Create a model `fraud.order.log` to track successful checkouts with fields: `order_id`, `ip_address`, `device_cookie_id`, and `create_date`.
+
+### 2. Tracking Mechanism
+* Implement a long-lived, secure cookie named `krawn_device_id`. If it doesn't exist when a user visits the shop, generate a unique UUID and set it to expire in 1 year.
+* Ensure the IP address is captured correctly, handling `X-Forwarded-For` headers for proxy/CDN environments.
+
+### 3. Rule A: Quantity Restriction (eCommerce Only)
+* Override the `website_sale` cart update controller.
+* If a user tries to add more than `fraud_max_qty_per_line` of any single product, or updates their cart line to exceed this number, the system must automatically cap the quantity at the limit.
+* Provide a frontend toast notification/warning: "Maximum quantity per item is restricted to [X]."
+
+### 4. Rule B: Order Frequency Block (The "Pay Now" Intercept)
+* Intercept the "Confirm Order" / "Pay Now" process for eCommerce (specifically for the 'wire_transfer' or 'cod' payment methods used in Odoo 19).
+* Validation Logic:
+    1. Check if the current IP is in the `fraud.whitelist.ip`. If yes, allow the order.
+    2. Count records in `fraud.order.log` where (IP == current IP OR device_cookie_id == current cookie) AND create_date is within the last `fraud_lock_duration_hours`.
+    3. If count >= `fraud_max_orders_per_device`, block the order.
+* Error Handling: Raise a `ValidationError` that displays a red popup on the checkout page. The message must be dynamic: "Order limit reached. To prevent fraud, please wait [X] hours and [Y] minutes before ordering again, or contact the Krawn FB page."
+
+### 5. Finalization
+* Once an eCommerce order is successfully confirmed, create a record in `fraud.order.log`.
+* Ensure these rules NEVER apply to orders created manually by users in the Odoo Backend.
+
+Please generate the full module structure: __manifest__.py, models, views (including the whitelist and logs), controllers, and any necessary static JS for the device cookie.
