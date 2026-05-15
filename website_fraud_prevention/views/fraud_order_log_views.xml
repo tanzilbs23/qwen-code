@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Fraud Order Log Form View -->
+    <record id="fraud_order_log_view_form" model="ir.ui.view">
+        <field name="name">fraud.order.log.form</field>
+        <field name="model">fraud.order.log</field>
+        <field name="arch" type="xml">
+            <form string="Order Log">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="order_id"/>
+                            <field name="ip_address"/>
+                        </group>
+                        <group>
+                            <field name="device_cookie_id"/>
+                            <field name="create_date"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Fraud Order Log Tree View -->
+    <record id="fraud_order_log_view_tree" model="ir.ui.view">
+        <field name="name">fraud.order.log.tree</field>
+        <field name="model">fraud.order.log</field>
+        <field name="arch" type="xml">
+            <list string="Order Logs" editable="bottom">
+                <field name="order_id"/>
+                <field name="ip_address"/>
+                <field name="device_cookie_id"/>
+                <field name="create_date"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Fraud Order Log Action -->
+    <record id="fraud_order_log_action" model="ir.actions.act_window">
+        <field name="name">Order Logs</field>
+        <field name="res_model">fraud.order.log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

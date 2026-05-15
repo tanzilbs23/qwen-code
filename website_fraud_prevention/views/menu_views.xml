@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Top-level Fraud Prevention App Menu -->
+    <menuitem id="menu_fraud_prevention_root"
+              name="Fraud Prevention"
+              sequence="100"
+              web_icon="website_fraud_prevention,static/description/icon.png"/>
+
+    <!-- Settings Submenu -->
+    <menuitem id="menu_fraud_prevention_settings"
+              name="Settings"
+              parent="menu_fraud_prevention_root"
+              sequence="10"/>
+
+    <!-- Whitelist IP Menu -->
+    <menuitem id="menu_fraud_whitelist_ip"
+              name="Whitelist IP Addresses"
+              parent="menu_fraud_prevention_root"
+              action="fraud_whitelist_ip_action"
+              sequence="20"/>
+
+    <!-- Order Logs Menu -->
+    <menuitem id="menu_fraud_order_log"
+              name="Order Logs"
+              parent="menu_fraud_prevention_root"
+              action="fraud_order_log_action"
+              sequence="30"/>
+
+    <!-- Settings Configuration Menu Item (under Settings) -->
+    <menuitem id="menu_fraud_prevention_config_settings"
+              name="Fraud Prevention"
+              parent="menu_fraud_prevention_settings"
+              action="base.res_config_settings_action"
+              sequence="10"/>
+</odoo>
