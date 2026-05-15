@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Template to display fraud error message on cart page -->
+    <template id="fraud_error_message" inherit_id="website_sale.cart">
+        <xpath expr="//div[@id='wrap']" position="inside">
+            <t t-if="request.session.get('fraud_error')">
+                <div class="alert alert-danger alert-dismissible fade show o_cart_fraud_error" role="alert">
+                    <t t-esc="request.session.pop('fraud_error')"/>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"/>
+                </div>
+            </t>
+        </xpath>
+    </template>
+
+    <!-- Template to add max quantity info for frontend JS -->
+    <template id="fraud_max_qty_config" inherit_id="website_sale.products_item">
+        <xpath expr="//div[hasclass('oe_product_cart')]" position="before">
+            <input type="hidden" id="fraud_max_qty_per_line" 
+                   t-att-value="int(request.env['ir.config_parameter'].sudo().get_param('website_fraud_prevention.fraud_max_qty_per_line', default=3))"/>
+        </xpath>
+    </template>
+</odoo>

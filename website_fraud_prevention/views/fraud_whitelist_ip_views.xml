@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Fraud Whitelist IP Form View -->
+    <record id="fraud_whitelist_ip_view_form" model="ir.ui.view">
+        <field name="name">fraud.whitelist.ip.form</field>
+        <field name="model">fraud.whitelist.ip</field>
+        <field name="arch" type="xml">
+            <form string="Whitelist IP Address">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="description"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Fraud Whitelist IP Tree View -->
+    <record id="fraud_whitelist_ip_view_tree" model="ir.ui.view">
+        <field name="name">fraud.whitelist.ip.tree</field>
+        <field name="model">fraud.whitelist.ip</field>
+        <field name="arch" type="xml">
+            <list string="Whitelist IP Addresses">
+                <field name="name"/>
+                <field name="description"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Fraud Whitelist IP Action -->
+    <record id="fraud_whitelist_ip_action" model="ir.actions.act_window">
+        <field name="name">Whitelist IP Addresses</field>
+        <field name="res_model">fraud.whitelist.ip</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

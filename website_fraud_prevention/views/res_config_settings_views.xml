@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Fraud Prevention Settings -->
+    <record id="res_config_settings_view_form_fraud" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.fraud</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='website']" position="inside">
+                <block title="Fraud Prevention Settings" name="fraud_prevention_settings">
+                    <setting id="fraud_max_qty_setting" string="Max Quantity Per Line Item">
+                        <field name="fraud_max_qty_per_line"/>
+                    </setting>
+                    <setting id="fraud_max_orders_setting" string="Max Orders Per Device/IP">
+                        <field name="fraud_max_orders_per_device"/>
+                    </setting>
+                    <setting id="fraud_lock_duration_setting" string="Lock Duration (Hours)">
+                        <field name="fraud_lock_duration_hours"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

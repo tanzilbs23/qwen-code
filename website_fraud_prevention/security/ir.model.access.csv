@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_fraud_whitelist_ip_user,fraud.whitelist.ip.user,model_fraud_whitelist_ip,base.group_user,1,1,1,1
+access_fraud_order_log_user,fraud.order.log.user,model_fraud_order_log,base.group_user,1,0,0,0
